@@ -1,9 +1,12 @@
 ---
 import type { Course } from '../../data/types';
-import { accentOf, topicTitle } from '../../utils/topics';
+import { topics } from '../../data/topics';
 import Button from '../ui/Button.astro';
 interface Props { course: Course; index?: number }
 const { course, index } = Astro.props;
+const topic = topics.find((item) => item.slug === course.topic);
+const accentOf = (slug: string) => topics.find((item) => item.slug === slug)?.accent ?? 'green';
+const topicTitle = (slug: string) => topic?.title ?? slug;
 ---
 <article class="course-card" style={`--a: var(--c-${accentOf(course.topic)})`}>
   {course.image && <img class="course-img" src={course.image} alt={course.imageAlt ?? course.title} loading="lazy" />}

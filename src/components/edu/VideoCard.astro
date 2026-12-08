@@ -1,8 +1,9 @@
----
 import type { Video } from '../../data/types';
-import { topicTitle } from '../../utils/topics';
+import { topics } from '../../data/topics';
+
 interface Props { video: Video; index?: number }
 const { video, index } = Astro.props;
+const topicTitle = (slug: string) => topics.find((topic) => topic.slug === slug)?.title ?? slug;
 const playable = Boolean(video.embedUrl);
 const href = `/videos/${video.slug}`;
 ---

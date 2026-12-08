@@ -2,7 +2,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
 import { videos } from '../../data/videos';
-import { topicTitle } from '../../utils/topics';
+import { topicBySlug } from '../../data/topics';
+
+const topicTitle = (slug: string) => topicBySlug(slug)?.title ?? slug;
 
 export function getStaticPaths() {
   return videos.map((video) => ({ params: { slug: video.slug }, props: { video } }));

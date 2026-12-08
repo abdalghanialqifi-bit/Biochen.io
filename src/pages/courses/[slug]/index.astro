@@ -4,7 +4,9 @@ import Breadcrumbs from '../../../components/ui/Breadcrumbs.astro';
 import MembershipPlans from '../../../components/platform/MembershipPlans.astro';
 import { courses } from '../../../data/courses';
 import { lessonsFor } from '../../../data/lessons';
-import { topicTitle } from '../../../utils/topics';
+import { topics } from '../../../data/topics';
+
+const topicTitle = (slug: string) => topics.find((topic) => topic.slug === slug)?.title ?? slug;
 
 export function getStaticPaths() {
   return courses.map((course) => ({ params: { slug: course.slug }, props: { course } }));

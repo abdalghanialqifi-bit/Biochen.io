@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SubjectTiles from '../components/edu/SubjectTiles.astro';
+import PracticeTile from '../components/edu/PracticeTile.astro';
+import BlogTile from '../components/edu/BlogTile.astro';
+import AdBanner from '../components/platform/AdBanner.astro';
+import ExploreTiles from '../components/platform/ExploreTiles.astro';
+import { topicBySlug, homeTiles } from '../data/topics';
+import { videos } from '../data/videos';
+
+const tiles = homeTiles.map((s) => topicBySlug(s)!).filter(Boolean);
+const counts = Object.fromEntries(tiles.map((t) => [t.slug, videos.filter((v) => v.topic === t.slug).length]));
+---
+<BaseLayout>
+  <section class="hero">
+    <div class="wrap">
+      <h1>The rigorous and tactical training of computer science students, and the work of former experts</h1>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <SubjectTiles topics={tiles} counts={counts} />
+    <PracticeTile />
+    <BlogTile />
+  </div>
+
+  <div class="wrap ad-wrap"><AdBanner /></div>
+
+  <div class="wrap"><ExploreTiles /></div>
+</BaseLayout>

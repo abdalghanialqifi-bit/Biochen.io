@@ -1,0 +1,20 @@
+---
+import type { Topic } from '../../data/types';
+import { topicHref } from '../../data/topics';
+interface Props { topics: Topic[]; counts?: Record<string, number> }
+const { topics, counts = {} } = Astro.props;
+---
+<nav class="tiles" aria-label="Specializations">
+  {topics.map((t) => (
+    <a class="tile" data-accent={t.accent} href={topicHref(t)}>
+      <span class="tile-mono" aria-hidden="true">{t.monogram}</span>
+      <span class="tile-name">{t.title}</span>
+      <span class="tile-foot">
+        <span class="tile-count">Open section</span>
+        <span class="tile-go" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </span>
+    </a>
+  ))}
+</nav>

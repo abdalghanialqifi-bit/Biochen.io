@@ -1,0 +1,33 @@
+---
+import { site, footerColumns } from '../../data/site';
+import NewsletterForm from '../platform/NewsletterForm.astro';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <canvas class="sky" data-nightsky aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/" aria-label="Biochen home"><img src="/logo-dark.png" alt="Biochen" width="449" height="434" /></a>
+        <p>{site.footerBlurb}</p>
+        <p class="foot-contact">Contact: <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></p>
+        {site.social.length > 0 && (
+          <p class="foot-social">{site.social.map((s) => <a href={s.href} rel="noopener">{s.label}</a>)}</p>
+        )}
+      </div>
+      <NewsletterForm />
+    </div>
+    <div class="foot-grid">
+      {footerColumns.map((col) => (
+        <div>
+          <h4>{col.title}</h4>
+          <ul>{col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </div>
+      ))}
+    </div>
+    <div class="foot-bottom">
+      <span>© {year} {site.name}. All rights reserved.</span>
+      <span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+    </div>
+  </div>
+</footer>
